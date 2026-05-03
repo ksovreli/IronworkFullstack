@@ -1,0 +1,53 @@
+<div class="login-wrapper">
+  <div class="noise-overlay"></div>
+  
+  <div class="login-card">
+    <div class="card-header">
+      <div class="logo-circle">
+        <span class="iron-icon">IW</span>
+      </div>
+      <h2>Ironwork Admin</h2>
+      <p>ავტორიზაცია მართვის პანელისთვის</p>
+    </div>
+
+    <form (submit)="onLogin()" class="login-form">
+      <div class="input-group">
+        <label>მომხმარებელი</label>
+        <input 
+          type="text" 
+          [(ngModel)]="credentials.username" 
+          name="username" 
+          placeholder="შეიყვანეთ სახელი"
+          autocomplete="username">
+      </div>
+
+      <div class="input-group">
+        <label>პაროლი</label>
+        <input 
+          type="password" 
+          [(ngModel)]="credentials.password" 
+          name="password" 
+          placeholder="••••••••"
+          autocomplete="current-password">
+      </div>
+
+      @if (errorMessage()) {
+        <div class="error-box animate-in">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <button type="submit" class="submit-btn" [disabled]="isLoading()">
+        @if (isLoading()) {
+          <span class="spinner"></span>
+        } @else {
+          შესვლა
+        }
+      </button>
+    </form>
+
+    <div class="card-footer">
+      <a href="/">← საიტზე დაბრუნება</a>
+    </div>
+  </div>
+</div>

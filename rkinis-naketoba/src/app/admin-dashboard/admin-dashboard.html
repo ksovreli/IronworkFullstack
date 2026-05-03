@@ -1,0 +1,125 @@
+<div class="admin-wrapper">
+  <!-- 1. Toast შეტყობინებების სისტემა (წარმატება/შეცდომა) -->
+  @if (statusMessage()) {
+    <div class="toast-notification" [class]="statusMessage()?.type">
+      <i class="material-icons">
+        {{ statusMessage()?.type === 'success' ? 'check_circle' : 'error' }}
+      </i>
+      <span>{{ statusMessage()?.text }}</span>
+    </div>
+  }
+
+  <main class="dashboard-main">
+    
+    <!-- 2. გვერდის ჰედერი და სტატისტიკა -->
+    <header class="page-header">
+      <div class="header-titles">
+        <h1>კატალოგის მართვა</h1>
+        <p>მართეთ თქვენი ნამუშევრები მარტივად</p>
+      </div>
+      
+      <div class="header-actions">
+        <!-- Logout ღილაკი -->
+        <button class="logout-btn" (click)="logout()">
+          <i class="material-icons">logout</i>
+          გამოსვლა
+        </button>
+      </div>
+    </header>
+
+    <!-- 3. მთავარი სამუშაო სივრცე (Grid) -->
+    <div class="dashboard-grid">
+      
+      <!-- მარცხენა სვეტი: ატვირთვის ფორმა -->
+      <aside class="panel upload-panel">
+        <div class="panel-header">
+          <i class="material-icons">auto_awesome</i>
+          <h3>ახალი ნამუშევარი</h3>
+        </div>
+        
+        <div class="form-content">
+          <!-- კატეგორიის არჩევა -->
+          <div class="input-group">
+            <label>კატეგორია</label>
+            <select [(ngModel)]="newProduct.category" class="modern-select">
+              <option value="ჭიშკარი">ჭიშკარი</option>
+              <option value="კარი">კარი</option>
+              <option value="გისოსი">გისოსი</option>
+              <option value="მოაჯირი">მოაჯირი</option>
+            </select>
+          </div>
+
+          <!-- ფოტოს ასატვირთი ადგილი (Dropzone) -->
+          <div class="input-group">
+            <label>პროდუქტის ფოტო</label>
+            <div class="dropzone" [class.has-preview]="previewUrl()" (click)="triggerFileInput()">
+              <input id="fileInput" type="file" (change)="onFileSelected($event)" accept="image/*" hidden>
+              
+              @if (previewUrl()) {
+                <img [src]="previewUrl()" class="preview-img" alt="Preview">
+                <div class="overlay">
+                  <i class="material-icons">sync</i>
+                  შეცვლა
+                </div>
+              } @else {
+                <i class="material-icons upload-icon">add_a_photo</i>
+                <p>აირჩიეთ ფაილი</p>
+                <span>(ფორმატი: JPG, PNG, WEBP)</span>
+              }
+            </div>
+          </div>
+
+          <!-- ატვირთვის ღილაკი -->
+          <button class="submit-btn" 
+                  (click)="onUpload()" 
+                  [disabled]="productService.isLoading() || !selectedFile">
+            @if (productService.isLoading()) {
+              <span class="spinner"></span>
+              იტვირთება...
+            } @else {
+              <i class="material-icons">publish</i>
+              ბაზაში დამატება
+            }
+          </button>
+        </div>
+      </aside>
+
+      <!-- მარჯვენა სვეტი: გალერეის მართვა -->
+      <section class="panel gallery-panel">
+        <div class="panel-header">
+          <i class="material-icons">collections</i>
+          <h3>არსებული კატალოგი ({{ productService.products().length }})</h3>
+        </div>
+        
+        <div class="items-grid">
+          @for (item of productService.products(); track item.id) {
+            <div class="item-card">
+              <div class="image-wrapper">
+                <img [src]="getImageUrl(item.imageUrl)" [alt]="item.category" loading="lazy">
+                
+                <!-- წაშლის ღილაკი (ჩნდება Hover-ზე) -->
+                <div class="delete-overlay">
+                  <button class="action-btn" (click)="onDelete(item.id!)" title="წაშლა">
+                    <i class="material-icons">delete_sweep</i>
+                  </button>
+                </div>
+              </div>
+              
+              <div class="item-info">
+                <span class="badge">{{ item.category }}</span>
+                <span class="id">#{{ item.id }}</span>
+              </div>
+            </div>
+          } @empty {
+            <!-- თუ სია ცარიელია -->
+            <div class="empty-state">
+              <i class="material-icons">sentiment_dissatisfied</i>
+              <p>ნამუშევრები ვერ მოიძებნა</p>
+            </div>
+          }
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
