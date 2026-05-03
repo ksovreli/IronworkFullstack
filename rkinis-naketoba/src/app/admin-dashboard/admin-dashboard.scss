@@ -1,0 +1,376 @@
+// --- ცვლადები (Premium Metal & Gold Palette) ---
+$bg-dark: #0a0a0a;
+$panel-bg: rgba(20, 20, 20, 0.7);
+$panel-border: rgba(197, 160, 89, 0.12);
+$gold: #c5a059;
+$gold-gradient: linear-gradient(135deg, #c5a059 0%, #e0b86c 100%);
+$gold-glow: 0 0 15px rgba(197, 160, 89, 0.2);
+$text-main: #ffffff;
+$text-muted: #a0a0a0;
+$danger: #ff4757;
+$success: #2ed573;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// --- ძირითადი სტილები ---
+.admin-wrapper {
+  min-height: 100vh;
+  background: $bg-dark;
+  color: $text-main;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(197, 160, 89, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(197, 160, 89, 0.03) 0%, transparent 50%);
+  padding-bottom: 50px;
+}
+
+// --- Toast შეტყობინება ---
+.toast-notification {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  z-index: 1000;
+  padding: 16px 24px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(10px);
+  border: 1px solid;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  animation: slideIn 0.4s ease forwards;
+
+  &.success { background: rgba($success, 0.15); border-color: rgba($success, 0.3); color: $success; }
+  &.error { background: rgba($danger, 0.15); border-color: rgba($danger, 0.3); color: $danger; }
+
+  i { font-size: 20px; }
+}
+
+// --- Header სექცია ---
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 0 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  .header-titles {
+    h1 { 
+      font-size: 2.2rem; 
+      font-weight: 300; 
+      letter-spacing: -0.5px; 
+      margin-bottom: 8px;
+      background: $gold-gradient;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p { color: $text-muted; font-size: 1rem; }
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logout-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: $text-muted;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: $transition;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &:hover { background: rgba($danger, 0.1); border-color: rgba($danger, 0.2); color: $danger; }
+  }
+}
+
+// --- გრიდის განლაგება ---
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @media (max-width: 1100px) { grid-template-columns: 1fr; }
+}
+
+// --- პანელების დიზაინი ---
+.panel {
+  background: $panel-bg;
+  border: 1px solid $panel-border;
+  border-radius: 24px;
+  padding: 30px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    
+    i { color: $gold; font-size: 24px; }
+    h3 { font-weight: 400; font-size: 1.3rem; letter-spacing: 0.5px; }
+  }
+}
+
+// --- ფორმის ელემენტები ---
+.form-content {
+  .input-group {
+    margin-bottom: 25px;
+    label { display: block; margin-bottom: 10px; font-size: 0.8rem; color: $gold; text-transform: uppercase; letter-spacing: 1.5px; }
+  }
+
+  .modern-select {
+    width: 100%;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: $transition;
+
+    &:focus { border-color: $gold; box-shadow: $gold-glow; }
+  }
+}
+
+// --- Dropzone (ატვირთვის ადგილი) ---
+.dropzone {
+  border: 2px dashed rgba(197, 160, 89, 0.2);
+  border-radius: 16px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: $transition;
+  position: relative;
+  overflow: hidden;
+  background: rgba(0,0,0,0.2);
+
+  &:hover { border-color: $gold; background: rgba(197, 160, 89, 0.05); }
+
+  i.upload-icon { font-size: 40px; color: $gold; margin-bottom: 12px; opacity: 0.7; }
+  p { font-size: 0.95rem; margin-bottom: 5px; }
+  span { font-size: 0.75rem; color: $text-muted; }
+
+  .preview-img { width: 100%; height: 100%; object-fit: cover; }
+  
+  .overlay {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.6);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: $transition; gap: 8px;
+  }
+  &:hover .overlay { opacity: 1; }
+}
+
+// --- მთავარი ღილაკი ---
+.submit-btn {
+  width: 100%;
+  padding: 18px;
+  background: $gold-gradient;
+  border: none;
+  border-radius: 12px;
+  color: #000;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: $transition;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  &:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(197, 160, 89, 0.4); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(1); }
+}
+
+// --- გალერეის გრიდი ---
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+// --- პროდუქტის ბარათი ---
+.item-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: $transition;
+
+  &:hover {
+    transform: translateY(-8px);
+    border-color: rgba(197, 160, 89, 0.3);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    
+    .delete-overlay { opacity: 1 !important;}
+    img { transform: scale(1.1); }
+  }
+
+  .image-wrapper {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #000;
+
+    img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+
+    .delete-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: $transition;
+      
+      .action-btn {
+        background: $danger; color: white; border: none;
+        width: 50px; height: 50px; border-radius: 50%;
+        cursor: pointer; transition: 0.2s;
+        &:hover { transform: scale(1.15); background: #ff2a3f; box-shadow: 0 0 20px rgba($danger, 0.4); }
+      }
+    }
+  }
+
+  .item-info {
+    padding: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .badge { 
+      background: rgba(197, 160, 89, 0.1); 
+      color: $gold; 
+      padding: 5px 12px; 
+      border-radius: 6px; 
+      font-size: 0.75rem; 
+      font-weight: 500;
+      border: 1px solid rgba(197, 160, 89, 0.1);
+    }
+    .id { font-size: 0.7rem; color: $text-muted; }
+  }
+}
+
+// --- ანიმაციები ---
+@keyframes slideIn {
+  from { transform: translateX(100px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid rgba(0,0,0,0.1);
+  border-top-color: #000;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+// --- მობილური ვერსიის ადაპტაცია (Responsive) ---
+
+@media (max-width: 992px) {
+  .page-header {
+    padding: 40px 20px 30px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+
+    .header-titles h1 { font-size: 1.8rem; }
+    .header-actions { width: 100%; justify-content: space-between; }
+  }
+
+  .dashboard-grid {
+    padding: 0 20px;
+    grid-template-columns: 1fr; // სვეტები ლაგდება ერთმანეთის ქვეშ
+    gap: 20px;
+  }
+
+  .upload-panel {
+    order: -1; // ატვირთვის პანელი ყოველთვის ზემოთ იყოს
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-wrapper {
+    padding-bottom: 30px;
+  }
+
+  .panel {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .items-grid {
+    // მობილურზე 2 სვეტიანი განლაგება
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  .item-card {
+    .item-info {
+      padding: 12px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+  }
+
+  .toast-notification {
+    top: 20px;
+    right: 15px;
+    left: 15px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+// --- სპეციალური სტილები სენსორული ეკრანებისთვის (No Hover) ---
+// ვინაიდან მობილურზე hover არ მუშაობს, წაშლის ღილაკს მუდმივად ვაჩენთ
+@media (hover: none) and (pointer: coarse) {
+  .item-card {
+    .delete-overlay {
+      opacity: 1 !important;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 40%) !important;
+      align-items: flex-start !important;
+      justify-content: flex-end !important;
+      padding: 8px;
+      pointer-events: none; // რომ სურათზე კლიკს ხელი არ შეუშალოს
+
+      .action-btn {
+        pointer-events: auto; // მხოლოდ ღილაკი იყოს კლიკებადი
+        width: 38px;
+        height: 38px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        
+        i { font-size: 18px; }
+      }
+    }
+    
+    &:hover {
+      transform: none; // მობილურზე აწევის ეფექტი ზედმეტია
+    }
+  }
+
+  // ატვირთვის სურათზე "შეცვლის" overlay მუდმივად ჩანდეს მცირედით
+  .dropzone.has-preview {
+    .overlay {
+      opacity: 1;
+      background: rgba(0,0,0,0.3);
+      height: 40px;
+      top: auto;
+      bottom: 0;
+    }
+  }
+}
